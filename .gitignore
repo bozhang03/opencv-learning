@@ -1,0 +1,9 @@
+/build*/
+/cmake-build-*/
+/.vscode/
+/.idea/
+/flip_h.jpg
+/flip_v.jpg
+*.o
+*.exe
+*.swp

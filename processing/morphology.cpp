@@ -6,7 +6,7 @@ using namespace cv;
 int main()
 {
     Mat img;
-    img = imread("Resources/lamboo.png");
+    img = imread("assets/shapes.png");
     if(img.empty()){cout<<"图片读不到"<<endl;return -1;}
 
     Mat imgCanny,imgDil,imgErode;

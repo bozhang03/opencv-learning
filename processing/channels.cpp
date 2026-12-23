@@ -7,7 +7,7 @@ using namespace cv;
 int main()
 {
     Mat color;
-    color = imread("../src/test.jpg");
+    color = imread("assets/shapes.png");
 
     if(color.empty())
     {

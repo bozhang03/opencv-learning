@@ -6,12 +6,12 @@ using namespace cv;
 
 int main()
 {
-    Mat img = imread("test.jpg");
+    Mat img = imread("assets/shapes.png");
     if(img.empty())  {cout<<"读不到图"<<endl; return -1;}
 
     Mat img2;
     resize(img, img2, Size(300,300));
-    
+
     Mat imgH;
     flip(img2, imgH, 1);
 

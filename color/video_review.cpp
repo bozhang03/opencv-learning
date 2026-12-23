@@ -7,7 +7,7 @@ using namespace cv;
 
 int main()
 {
-   VideoCapture cap("reflection_demo.avi");
+   VideoCapture cap("assets/reflection_demo.avi");
    if(!cap.isOpened()){
     cout<<"读不到视频"<<endl;
     return -1;
@@ -28,10 +28,10 @@ int main()
     vector<vector<Point>> contours;
     findContours(binary,contours,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
 
-     
+
         Rect bestBox;
         for(size_t i=0;i < contours.size();++i)
-        { 
+        {
             Rect box = boundingRect(contours[i]);
             if(box.width >= 10 && box.height >= 10 && box.area() > bestBox.area())
             {
@@ -44,17 +44,17 @@ int main()
             cout<<"帧号"<<frameCount<<",x=" << centerX <<endl;
            }
            else{
-        
+
             cout<<"帧号"<<frameCount<<"，未找到"<<endl;
-           }          
-        
-        
-     
+           }
+
+
+
     imshow("视频窗口",frame);
     imshow("Gray",gray);
     imshow("Binary",binary);
     if(waitKey(0) == 27) break;
    }
-   
+
     return 0;
 }

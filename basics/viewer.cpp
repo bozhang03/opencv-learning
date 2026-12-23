@@ -6,7 +6,7 @@ using namespace cv;
 
 int main()
 {
-    Mat img = imread("test.jpg");
+    Mat img = imread("assets/shapes.png");
     if(img.empty()){
         cout<<"图片读不到，检查文件名"<<endl;
         return -1;

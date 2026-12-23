@@ -5,8 +5,8 @@ using namespace cv;
 using namespace std;
 
 int main()
-{ 
-    Mat img = imread("Resources/shapes.png");
+{
+    Mat img = imread("assets/shapes.png");
     if (img.empty()) {
         cerr << "图片读取失败" << endl;
         return 1;
@@ -53,12 +53,12 @@ int main()
     {
         line(img,points[i], points[(i+1)%4],Scalar(255,0,0),2);
     }
-  
+
 
     imshow("Q2", img);
     imshow("Gray", imgGray);
     imshow("BINARY",binary);
-    
+
     waitKey(0);
     return 0;
 }

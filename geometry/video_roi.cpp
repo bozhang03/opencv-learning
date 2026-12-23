@@ -5,7 +5,7 @@ using namespace cv;
 
 int main()
 {
-    VideoCapture cap("Resources/test.mp4");
+    VideoCapture cap("assets/reflection_demo.avi");
     if(!cap.isOpened()){
         cout<<"读不到视频"<<endl;
         return -1;
@@ -31,9 +31,9 @@ int main()
         imshow("roi",frameroi);
         if(waitKey(30)==27)break;
     }
-    
-   
-    
+
+
+
 
     return 0;
 }

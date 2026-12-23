@@ -4,9 +4,9 @@ using namespace cv;
 
 int main()
 {
-    Mat img = imread("Resources/shapes.png"), gray;
+    Mat img = imread("assets/shapes.png"), gray;
     if (img.empty()) {
-        std::cerr << "请在 homework6_q2 目录运行" << std::endl;
+        std::cerr << "请从仓库根目录运行" << std::endl;
         return 1;
     }
     cvtColor(img, gray, COLOR_BGR2GRAY);

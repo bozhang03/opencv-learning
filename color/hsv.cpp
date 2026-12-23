@@ -6,7 +6,7 @@ using namespace std;
 
 int main()
 {
-    Mat img = imread("Resources/lambo.png");
+    Mat img = imread("assets/shapes.png");
     if (img.empty()) {
         cerr << "图片读不到" << endl;
         return 1;
@@ -39,7 +39,7 @@ int main()
     for(int i = 0;i <contours.size(); i++)
     {
         double area = contourArea(contours[i]);
-        
+
         if( area > 1000 && area > bestArea){
             bestArea = area;
             bestBox = boundingRect(contours[i]);
@@ -51,8 +51,8 @@ int main()
         int centerY = bestBox.y + bestBox.height/2;
         circle(preview, Point(centerX,centerY),5,Scalar(0,0,255),FILLED);
         cout<<currentState;
-      
-        
+
+
         if(centerX > img.cols/2+tolerance){
             currentState = "输出偏右";
         }

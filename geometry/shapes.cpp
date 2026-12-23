@@ -18,7 +18,7 @@ int main()
     rectangle(mask,rect,Scalar(255),FILLED);
     circle(mask, Point(240, 280), 50, Scalar(255), FILLED);
 
-    
+
     vector<vector<Point>> contours;
     findContours(mask, contours, RETR_EXTERNAL, CHAIN_APPROX_SIMPLE);
     cout << "轮廓数量：" << contours.size() << endl;
@@ -27,7 +27,7 @@ int main()
     }
 
     cout << "第一条轮廓的点数：" << contours[0].size() << endl;
-    
+
     for(int i = 0;i < contours.size(); i++)
 {
     double area = contourArea(contours[i]);
@@ -51,15 +51,15 @@ int main()
         double ratio = static_cast<double>(box.width) / box.height;
         double tolerance = 0.05;
         if(ratio >= 1-tolerance && ratio <= 1 + tolerance ){
-            shapeName ="Squarre";
+            shapeName ="Square";
         }
         else{
             shapeName = "Rect";
         }
-        
+
     }
     else{
-        shapeName = "Unknow";
+        shapeName = "Unknown";
     }
     putText(mask, shapeName, Point(box.x, box.y - 10),
         FONT_HERSHEY_SIMPLEX, 0.5, Scalar(255), 1);

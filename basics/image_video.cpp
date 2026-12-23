@@ -7,14 +7,14 @@ using namespace cv;
 int main()
 {
     Mat img;
-    img = imread("test.jpg");
+    img = imread("assets/shapes.png");
 
     if(img.empty()){
         cout<<"图片读不到"<<endl;
         return -1;
     }
 
-    VideoCapture cap("test.cpp");
+    VideoCapture cap("assets/reflection_demo.avi");
 
     if(!cap.isOpened()){
         cout<<"视频读不到"<<endl;

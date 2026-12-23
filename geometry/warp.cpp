@@ -6,9 +6,9 @@ using namespace std;
 
 int main()
 {
-    Mat img = imread("Resources/document.png");
+    Mat img = imread("assets/document.png");
     if (img.empty()) {
-        cerr << "读图失败，请从 opencv_course 目录运行" << endl;
+        cerr << "读图失败，请从仓库根目录运行" << endl;
         return 1;
     }
     Mat imgCanny, imgBlur, imgGray;
@@ -37,7 +37,7 @@ int main()
             maxArea = area;
             maxIndex = i;
         }
-     cout<< i <<" "<<area <<endl;   
+     cout<< i <<" "<<area <<endl;
     }
     cout << "最小面积：" << minArea << " 编号：" << minIndex << endl;
     cout << "最大面积：" << maxArea << " 编号：" << maxIndex << endl;
@@ -69,10 +69,10 @@ int main()
         {350,250},
      };
      Point2f dst[4] = {
-    {0, 0},       
-    {299, 0},     
-    {0, 299},     
-    {299, 299}    
+    {0, 0},
+    {299, 0},
+    {0, 299},
+    {299, 299}
      };
      Mat imgWarp;
      Mat matrix = getPerspectiveTransform(src, dst);
