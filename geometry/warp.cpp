@@ -48,6 +48,12 @@ int main()
     vector <Point> approx;
     approxPolyDP(contours[maxIndex],approx,0.02 * peri, true);
     RotatedRect rotatedBox = minAreaRect(contours[maxIndex]);
+    Point2f points[4];
+    rotatedBox.points(points);
+    for(int i = 0;i < 4;i++)
+    {
+        line(img,points[i], points[(i+1)%4],Scalar(255,0,0),2);
+    }
    cout << "顶点数量：" << approx.size() << endl;
 
     // 在下面画出纸张左上角的红点
