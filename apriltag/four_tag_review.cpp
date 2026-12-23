@@ -57,6 +57,10 @@ int main(int argc, char* argv[])
     if (showImage) {
         if (!ids.empty()) {
             cv::aruco::drawDetectedMarkers(image, corners, ids);
+            for(int i = 0;i < ids.size();i++)
+            {
+               std::cout<<ids[i]<<std::endl;
+            }
         }
         cv::imshow("Four AprilTags", image);
         cv::waitKey(0);

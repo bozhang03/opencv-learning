@@ -24,7 +24,10 @@ int main()
         vector<vector<Point2f>> corners;
         cv::aruco::detectMarkers(img, dictionary,corners,ids);
         if (!ids.empty()) {
-    cout << "ID = " << ids[0] << endl;
+    for(int i = 0;i < ids.size();i++)
+            {
+               std::cout<<ids[i]<<std::endl;
+            }
         }
         if(waitKey(1) == 27){
             break;
