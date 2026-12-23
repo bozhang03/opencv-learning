@@ -1,0 +1,53 @@
+<section id="contour-to-box" aria-label="从二值图轮廓到原帧画框">
+  <style>
+    #contour-to-box { display:grid; grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr) 32px minmax(0,1fr); align-items:start; gap:8px; }
+    #contour-to-box figure { margin:0; min-width:0; }
+    #contour-to-box svg { display:block; width:100%; height:auto; }
+    #contour-to-box figcaption { margin-top:6px; color:var(--foreground); }
+    #contour-to-box code { display:block; overflow-wrap:anywhere; }
+    #contour-to-box .link { margin-top:115%; color:var(--muted-foreground); }
+    #contour-to-box .down { display:none; }
+    @media(max-width:520px) {
+      #contour-to-box { grid-template-columns:1fr; }
+      #contour-to-box figure { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:14px; }
+      #contour-to-box .link { width:24px; margin:0 0 0 calc(25% - 12px); }
+      #contour-to-box .across { display:none; }
+      #contour-to-box .down { display:block; }
+    }
+  </style>
+  <figure>
+    <svg viewBox="0 0 180 112" role="img" aria-label="二值图中一块不规则区域，轮廓以圆点标出">
+      <rect x="1" y="1" width="178" height="110" rx="3" fill="var(--muted)" stroke="var(--border)"/>
+      <polygon points="38,70 62,32 105,22 137,51 116,85 67,92" fill="color-mix(in srgb,var(--blue) 18%,var(--background))" stroke="var(--blue)" stroke-width="2"/>
+      <g fill="var(--blue)">
+        <circle cx="38" cy="70" r="3"/><circle cx="62" cy="32" r="3"/><circle cx="105" cy="22" r="3"/>
+        <circle cx="137" cy="51" r="3"/><circle cx="116" cy="85" r="3"/><circle cx="67" cy="92" r="3"/>
+      </g>
+    </svg>
+    <figcaption><code>findContours</code>从二值图找轮廓点</figcaption>
+  </figure>
+  <svg class="link" viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor">
+    <path class="across" d="M3 12H27 M21 6L27 12L21 18"/><path class="down" d="M16 2V21 M10 15L16 21L22 15"/>
+  </svg>
+  <figure>
+    <svg viewBox="0 0 180 112" role="img" aria-label="虚线矩形贴住轮廓的最左、最右、最高和最低处">
+      <rect x="1" y="1" width="178" height="110" rx="3" fill="var(--muted)" stroke="var(--border)"/>
+      <polygon points="38,70 62,32 105,22 137,51 116,85 67,92" fill="color-mix(in srgb,var(--blue) 18%,var(--background))" stroke="var(--blue)" stroke-width="2"/>
+      <rect x="38" y="22" width="99" height="70" fill="none" stroke="var(--green)" stroke-width="2" stroke-dasharray="5 3"/>
+    </svg>
+    <figcaption><code>boundingRect</code>算出矩形 <code style="display:inline">box</code></figcaption>
+  </figure>
+  <svg class="link" viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor">
+    <path class="across" d="M3 12H27 M21 6L27 12L21 18"/><path class="down" d="M16 2V21 M10 15L16 21L22 15"/>
+  </svg>
+  <figure>
+    <svg viewBox="0 0 180 112" role="img" aria-label="原始视频帧示意，绿色实线框画在标记周围">
+      <rect x="1" y="1" width="178" height="110" rx="3" fill="var(--muted)" stroke="var(--border)"/>
+      <path d="M1 38L43 21L66 30L96 8L179 40V110H1Z" fill="color-mix(in srgb,var(--blue) 12%,var(--background))"/>
+      <path d="M1 105L44 86L111 98L179 72V110H1Z" fill="color-mix(in srgb,var(--orange) 14%,var(--background))"/>
+      <polygon points="38,70 62,32 105,22 137,51 116,85 67,92" fill="color-mix(in srgb,var(--yellow) 48%,var(--background))" stroke="var(--yellow)" stroke-width="1.5"/>
+      <rect x="38" y="22" width="99" height="70" fill="none" stroke="var(--green)" stroke-width="3"/>
+    </svg>
+    <figcaption><code>rectangle</code>把绿框画到原帧 <code style="display:inline">frame</code></figcaption>
+  </figure>
+</section>
