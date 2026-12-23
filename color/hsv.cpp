@@ -1,5 +1,6 @@
 #include <opencv2/opencv.hpp>
 #include <iostream>
+#include <string>
 using namespace cv;
 using namespace std;
 
@@ -24,7 +25,9 @@ int main()
     createTrackbar("V Max", "Trackbars", &vmax,255);
     int tolerance = 5;
     createTrackbar("Tolerance", "Trackbars", &tolerance,100);
+    string lastState = "";
     while(true){
+    string currentState;
     Scalar lower(hmin, smin, vmin);
     Scalar upper(hmax, smax, vmax);
     inRange(imgHSV, lower, upper, mask);
@@ -47,21 +50,25 @@ int main()
         int centerX = bestBox.x + bestBox.width/2;
         int centerY = bestBox.y + bestBox.height/2;
         circle(preview, Point(centerX,centerY),5,Scalar(0,0,255),FILLED);
-        cout<<"中心坐标（"<<centerX<<","<<centerY<<")"<<endl;
+        cout<<currentState;
       
         
         if(centerX > img.cols/2+tolerance){
-            cout<<"输出偏右"<<"偏移"<<centerX-img.cols/2<<"像素"<<endl;
+            currentState = "输出偏右";
         }
         else if(centerX < img.cols/2-tolerance){
-            cout<<"输出偏左"<<"偏移"<<img.cols/2-centerX<<"像素"<<endl;
+            currentState = "输出偏左";
         }
         else{
-            cout<<"目标居中"<<endl;
+           currentState = "目标居中";
         }
     }
     else{
-    cout<<"未找到目标"<<endl;
+    currentState = "未找到目标";
+    }
+    if(currentState != lastState){
+        cout<<currentState<<endl;
+        lastState = currentState;
     }
 
 
